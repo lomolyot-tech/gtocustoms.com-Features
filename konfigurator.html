@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GTO Customs – Konfigurator | Dein individuelles Pedalboard gestalten</title>
+  <meta name="description" content="Konfiguriere dein persönliches GTO Customs Pedalboard: Wähle Modell, Tolex, Keder, Ecken, Griff und Extras – mit Live-Preisberechnung. Handgefertigt in Deutschland ab 499 €.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --orange: #FF6B00;
+      --orange-dark: #D45800;
+      --black: #0D0D0D;
+      --dark: #1A1A1A;
+      --mid: #242424;
+      --grey: #3A3A3A;
+      --text: #E8E8E8;
+      --text-muted: #888;
+      --white: #fff;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; background: var(--black); color: var(--text); font-size: 16px; line-height: 1.6; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(13,13,13,0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,107,0,0.2);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 32px; height: 64px;
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif; font-size: 22px;
+      color: var(--orange); letter-spacing: 0.1em; text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-back {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none;
+      border: 1px solid var(--grey); padding: 6px 16px;
+      transition: all 0.2s;
+    }
+    .nav-back:hover { color: var(--orange); border-color: var(--orange); }
+
+    /* HERO */
+    .konfig-hero {
+      padding: 100px 32px 48px;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,107,0,0.06) 0%, transparent 60%);
+    }
+    .konfig-hero .eyebrow {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 12px;
+    }
+    .konfig-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 8vw, 80px);
+      line-height: 1; letter-spacing: 0.04em; margin-bottom: 16px;
+    }
+    .konfig-hero p {
+      color: var(--text-muted); font-size: 17px; max-width: 480px; margin: 0 auto;
+    }
+
+    /* LAYOUT */
+    .konfig-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 32px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+    }
+
+    /* STEPS */
+    .steps-container { display: flex; flex-direction: column; gap: 4px; }
+
+    .step {
+      background: var(--dark);
+      border: 1px solid var(--grey);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .step.active { border-color: var(--orange); }
+
+    .step-header {
+      display: flex; align-items: center; gap: 16px;
+      padding: 20px 24px; cursor: pointer;
+      user-select: none;
+    }
+    .step-num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--grey); color: var(--text-muted);
+      font-family: 'Bebas Neue', sans-serif; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: all 0.2s;
+    }
+    .step.active .step-num { background: var(--orange); color: var(--white); }
+    .step.done .step-num { background: var(--orange-dark); color: var(--white); }
+
+    .step-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 18px; text-transform: uppercase; letter-spacing: 0.06em;
+      flex: 1;
+    }
+    .step-selected {
+      font-size: 13px; color: var(--orange); font-weight: 600;
+      font-family: 'Barlow Condensed', sans-serif; letter-spacing: 0.06em;
+    }
+
+    .step-body {
+      display: none; padding: 0 24px 24px;
+    }
+    .step.active .step-body { display: block; }
+
+    /* OPTIONS GRID */
+    .options-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px; margin-top: 4px;
+    }
+    .option-card {
+      background: var(--mid); border: 2px solid var(--grey);
+      padding: 16px 12px; cursor: pointer;
+      text-align: center; transition: all 0.15s;
+      position: relative;
+    }
+    .option-card:hover { border-color: var(--orange); }
+    .option-card.selected { border-color: var(--orange); background: rgba(255,107,0,0.08); }
+    .option-card.selected::after {
+      content: '✓'; position: absolute; top: 6px; right: 8px;
+      color: var(--orange); font-size: 13px; font-weight: 700;
+    }
+    .option-name {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 15px; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--text); margin-bottom: 4px;
+    }
+    .option-price {
+      font-size: 13px; color: var(--orange); font-weight: 600;
+    }
+    .option-desc {
+      font-size: 11px; color: var(--text-muted); margin-top: 4px; line-height: 1.4;
+    }
+
+    /* COLOR SWATCHES */
+    .color-grid {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px;
+    }
+    .color-swatch {
+      width: 56px; height: 56px; cursor: pointer;
+      border: 3px solid transparent; transition: all 0.15s;
+      position: relative;
+    }
+    .color-swatch:hover { transform: scale(1.1); }
+    .color-swatch.selected { border-color: var(--orange); }
+    .color-swatch.selected::after {
+      content: '✓'; position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 18px;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+    }
+    .color-label {
+      font-size: 10px; color: var(--text-muted); text-align: center;
+      margin-top: 4px; font-family: 'Barlow Condensed', sans-serif;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .color-item { display: flex; flex-direction: column; align-items: center; }
+
+    /* EXTRAS */
+    .extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+    .extra-toggle {
+      background: var(--mid); border: 2px solid var(--grey);
+      padding: 14px 16px; cursor: pointer; transition: all 0.15s;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .extra-toggle:hover { border-color: var(--orange); }
+    .extra-toggle.selected { border-color: var(--orange); background: rgba(255,107,0,0.08); }
+    .extra-check {
+      width: 20px; height: 20px; border: 2px solid var(--grey);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      font-size: 12px; color: var(--orange); transition: all 0.15s;
+    }
+    .extra-toggle.selected .extra-check { background: var(--orange); border-color: var(--orange); color: white; }
+    .extra-info { flex: 1; }
+    .extra-name {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .extra-price { font-size: 12px; color: var(--orange); font-weight: 600; margin-top: 2px; }
+
+    /* SUMMARY SIDEBAR */
+    .summary-sidebar {
+      position: sticky; top: 80px; height: fit-content;
+    }
+    .summary-card {
+      background: var(--dark); border: 1px solid var(--grey);
+      border-top: 4px solid var(--orange);
+      padding: 28px 24px;
+    }
+    .summary-title {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 18px; text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 20px; color: var(--white);
+    }
+    .summary-line {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 8px 0; border-bottom: 1px solid var(--grey);
+      font-size: 14px;
+    }
+    .summary-line:last-of-type { border-bottom: none; }
+    .summary-label { color: var(--text-muted); }
+    .summary-value { color: var(--text); font-weight: 600; text-align: right; max-width: 160px; }
+    .summary-total {
+      margin-top: 20px; padding: 16px 0 0;
+      border-top: 2px solid var(--orange);
+      display: flex; justify-content: space-between; align-items: baseline;
+    }
+    .summary-total-label {
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 16px; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .summary-total-price {
+      font-family: 'Bebas Neue', sans-serif; font-size: 38px;
+      color: var(--orange); line-height: 1;
+    }
+    .summary-note { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+
+    .btn-anfrage {
+      display: block; width: 100%; margin-top: 24px;
+      background: var(--orange); color: var(--white); border: none;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 16px; cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%);
+      transition: background 0.2s;
+    }
+    .btn-anfrage:hover { background: var(--orange-dark); }
+    .btn-anfrage:disabled { background: var(--grey); cursor: not-allowed; clip-path: none; }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.8); align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--dark); border: 1px solid var(--orange);
+      padding: 40px; max-width: 540px; width: 90%; position: relative;
+    }
+    .modal h2 {
+      font-family: 'Bebas Neue', sans-serif; font-size: 36px;
+      letter-spacing: 0.04em; margin-bottom: 8px;
+    }
+    .modal p { color: var(--text-muted); margin-bottom: 24px; font-size: 15px; }
+    .modal-summary { background: var(--mid); padding: 16px; margin-bottom: 24px; font-size: 14px; }
+    .modal-summary div { display: flex; justify-content: space-between; padding: 4px 0; }
+    .modal-summary .total-row { font-weight: 700; color: var(--orange); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--grey); }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%; background: var(--mid); border: 1px solid var(--grey);
+      color: var(--text); font-family: 'Barlow', sans-serif; font-size: 15px;
+      padding: 12px 16px; outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--orange); }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .modal-btns { display: flex; gap: 12px; margin-top: 24px; }
+    .btn-submit {
+      flex: 1; background: var(--orange); color: white; border: none;
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 700;
+      font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 14px; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-submit:hover { background: var(--orange-dark); }
+    .btn-cancel {
+      background: transparent; border: 1px solid var(--grey); color: var(--text-muted);
+      font-family: 'Barlow Condensed', sans-serif; font-weight: 600;
+      font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 14px 20px; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-cancel:hover { border-color: var(--text-muted); color: var(--text); }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; background: none; border: none;
+      color: var(--text-muted); font-size: 22px; cursor: pointer;
+    }
+    .dsgvo { font-size: 11px; color: var(--text-muted); margin-top: 12px; line-height: 1.5; }
+    .dsgvo a { color: var(--orange); text-decoration: none; }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); border-top: 1px solid var(--grey);
+      padding: 24px 32px; text-align: center; font-size: 13px; color: var(--text-muted);
+    }
+    footer a { color: var(--text-muted); text-decoration: none; margin: 0 12px; }
+    footer a:hover { color: var(--orange); }
+
+    @media (max-width: 768px) {
+      .konfig-layout { grid-template-columns: 1fr; padding: 0 16px 60px; }
+      .summary-sidebar { position: static; }
+      .extras-grid { grid-template-columns: 1fr; }
+      nav { padding: 10px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="index.html">GTO <span>CUSTOMS</span></a>
+  <a class="nav-back" href="index.html">← Zurück</a>
+</nav>
+
+<div class="konfig-hero">
+  <div class="eyebrow">Dein Board. Dein Sound.</div>
+  <h1>Konfigurator</h1>
+  <p>Wähle Größe, Material und Ausstattung – sieh den Preis in Echtzeit. Fertig in 5 Minuten.</p>
+</div>
+
+<div class="konfig-layout">
+  <div class="steps-container" id="steps">
+
+    <!-- STEP 1: MODELL -->
+    <div class="step active" id="step-1">
+      <div class="step-header" onclick="toggleStep(1)">
+        <div class="step-num">1</div>
+        <div class="step-title">Modell & Größe</div>
+        <div class="step-selected" id="sel-1">—</div>
+      </div>
+      <div class="step-body">
+        <div class="options-grid">
+          <div class="option-card" onclick="select(1, 'The Rebel', 499, this)">
+            <div class="option-name">The Rebel</div>
+            <div class="option-price">ab 499 €</div>
+            <div class="option-desc">400 mm · Kompakt · Für kleine Setups</div>
+          </div>
+          <div class="option-card" onclick="select(1, 'The Artist', 699, this)">
+            <div class="option-name">The Artist</div>
+            <div class="option-price">ab 699 €</div>
+            <div class="option-desc">600 mm · Klassik · Das Live-Setup</div>
+          </div>
+          <div class="option-card" onclick="select(1, 'The Commander', 899, this)">
+            <div class="option-name">The Commander</div>
+            <div class="option-price">ab 899 €</div>
+            <div class="option-desc">800 mm · Maximum · Ultimatives Board</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: ZWEITE EBENE -->
+    <div class="step" id="step-2">
+      <div class="step-header" onclick="toggleStep(2)">
+        <div class="step-num">2</div>
+        <div class="step-title">Zweite Ebene</div>
+        <div class="step-selected" id="sel-2">—</div>
+      </div>
+      <div class="step-body">
+        <div class="options-grid">
+          <div class="option-card" onclick="select(2, 'Keine', 0, this)">
+            <div class="option-name">Keine</div>
+            <div class="option-price">+0 €</div>
+            <div class="option-desc">Einstöckiges Board</div>
+          </div>
+          <div class="option-card" onclick="select(2, 'Fest', 139, this)">
+            <div class="option-name">Fest</div>
+            <div class="option-price">+139 €</div>
+            <div class="option-desc">Fixe zweite Ebene</div>
+          </div>
+          <div class="option-card" onclick="select(2, 'Modular', 199, this)">
+            <div class="option-name">Modular</div>
+            <div class="option-price">+199 €</div>
+            <div class="option-desc">Abnehmbar & erweiterbar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: TOLEX -->
+    <div class="step" id="step-3">
+      <div class="step-header" onclick="toggleStep(3)">
+        <div class="step-num">3</div>
+        <div class="step-title">Tolex / Bezug</div>
+        <div class="step-selected" id="sel-3">—</div>
+      </div>
+      <div class="step-body">
+        <div class="color-grid">
+          <div class="color-item">
+            <div class="color-swatch selected" style="background:#1a1a1a; border:3px solid #3a3a3a;" onclick="selectColor(3, 'Schwarz', 0, this)"></div>
+            <div class="color-label">Schwarz<br>+0 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#e8e0d0;" onclick="selectColor(3, 'Tweed', 49, this)"></div>
+            <div class="color-label">Tweed<br>+49 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#FF6B00;" onclick="selectColor(3, 'Orange', 39, this)"></div>
+            <div class="color-label">Orange<br>+39 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#2a3a5a;" onclick="selectColor(3, 'Jubilee', 39, this)"></div>
+            <div class="color-label">Jubilee<br>+39 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#6b8a6b;" onclick="selectColor(3, 'Vox', 39, this)"></div>
+            <div class="color-label">Vox<br>+39 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#8B7355;" onclick="selectColor(3, 'Brown', 39, this)"></div>
+            <div class="color-label">Brown<br>+39 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#c8c8c8;" onclick="selectColor(3, 'Silber', 39, this)"></div>
+            <div class="color-label">Silber<br>+39 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" onclick="selectColor(3, 'Custom', 59, this)"
+              style="background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red);"></div>
+            <div class="color-label">Custom<br>+59 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: KEDER -->
+    <div class="step" id="step-4">
+      <div class="step-header" onclick="toggleStep(4)">
+        <div class="step-num">4</div>
+        <div class="step-title">Keder (Kantenband)</div>
+        <div class="step-selected" id="sel-4">—</div>
+      </div>
+      <div class="step-body">
+        <div class="color-grid">
+          <div class="color-item">
+            <div class="color-swatch selected" style="background:#1a1a1a; border:3px solid #3a3a3a;" onclick="selectColor(4, 'Schwarz', 0, this)"></div>
+            <div class="color-label">Schwarz<br>+0 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#f0f0f0;" onclick="selectColor(4, 'Weiß', 19, this)"></div>
+            <div class="color-label">Weiß<br>+19 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#FF6B00;" onclick="selectColor(4, 'Orange', 19, this)"></div>
+            <div class="color-label">Orange<br>+19 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#c8a84b;" onclick="selectColor(4, 'Gold', 29, this)"></div>
+            <div class="color-label">Gold<br>+29 €</div>
+          </div>
+          <div class="color-item">
+            <div class="color-swatch" style="background:#c0c0c0;" onclick="selectColor(4, 'Silber', 19, this)"></div>
+            <div class="color-label">Silber<br>+19 €</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: ECKEN -->
+    <div class="step" id="step-5">
+      <div class="step-header" onclick="toggleStep(5)">
+        <div class="step-num">5</div>
+        <div class="step-title">Schutzecken</div>
+        <div class="step-selected" id="sel-5">—</div>
+      </div>
+      <div class="step-body">
+        <div class="options-grid">
+          <div class="option-card" onclick="select(5, 'Standard Schwarz', 0, this)">
+            <div class="option-name">Standard</div>
+            <div class="option-price">+0 €</div>
+            <div class="option-desc">Schwarze Kunststoffecken</div>
+          </div>
+          <div class="option-card" onclick="select(5, 'Nickel', 44, this)">
+            <div class="option-name">Nickel</div>
+            <div class="option-price">+44 €</div>
+            <div class="option-desc">Metallecken Nickel-finish</div>
+          </div>
+          <div class="option-card" onclick="select(5, 'Chrom', 59, this)">
+            <div class="option-name">Chrom</div>
+            <div class="option-price">+59 €</div>
+            <div class="option-desc">Hochglanz Chrom</div>
+          </div>
+          <div class="option-card" onclick="select(5, 'Leder', 69, this)">
+            <div class="option-name">Leder</div>
+            <div class="option-price">+69 €</div>
+            <div class="option-desc">Echtleder-Ecken, genäht</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 6: GRIFF -->
+    <div class="step" id="step-6">
+      <div class="step-header" onclick="toggleStep(6)">
+        <div class="step-num">6</div>
+        <div class="step-title">Tragegriff</div>
+        <div class="step-selected" id="sel-6">—</div>
+      </div>
+      <div class="step-body">
+        <div class="options-grid">
+          <div class="option-card" onclick="select(6, 'Standard', 0, this)">
+            <div class="option-name">Standard</div>
+            <div class="option-price">+0 €</div>
+            <div class="option-desc">Schwarzer Kunstledergriff</div>
+          </div>
+          <div class="option-card" onclick="select(6, 'Vintage Leder', 29, this)">
+            <div class="option-name">Vintage Leder</div>
+            <div class="option-price">+29 €</div>
+            <div class="option-desc">Braunes Echtleder</div>
+          </div>
+          <div class="option-card" onclick="select(6, 'Chrom-Griff', 29, this)">
+            <div class="option-name">Chrom</div>
+            <div class="option-price">+29 €</div>
+            <div class="option-desc">Metall-Bügelgriff verchromt</div>
+          </div>
+          <div class="option-card" onclick="select(6, 'Gold-Griff', 29, this)">
+            <div class="option-name">Gold</div>
+            <div class="option-price">+29 €</div>
+            <div class="option-desc">Metall-Bügelgriff vergoldet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 7: VERSCHLUSS -->
+    <div class="step" id="step-7">
+      <div class="step-header" onclick="toggleStep(7)">
+        <div class="step-num">7</div>
+        <div class="step-title">Verschluss</div>
+        <div class="step-selected" id="sel-7">—</div>
+      </div>
+      <div class="step-body">
+        <div class="options-grid">
+          <div class="option-card" onclick="select(7, 'Standard Silber', 0, this)">
+            <div class="option-name">Standard</div>
+            <div class="option-price">+0 €</div>
+            <div class="option-desc">Silberner Standardverschluss</div>
+          </div>
+          <div class="option-card" onclick="select(7, 'Schwarz', 19, this)">
+            <div class="option-name">Schwarz</div>
+            <div class="option-price">+19 €</div>
+            <div class="option-desc">Mattschwarz beschichtet</div>
+          </div>
+          <div class="option-card" onclick="select(7, 'Gold', 24, this)">
+            <div class="option-name">Gold</div>
+            <div class="option-price">+24 €</div>
+            <div class="option-desc">Vergoldeter Verschluss</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 8: EXTRAS -->
+    <div class="step" id="step-8">
+      <div class="step-header" onclick="toggleStep(8)">
+        <div class="step-num">8</div>
+        <div class="step-title">Extras</div>
+        <div class="step-selected" id="sel-8">—</div>
+      </div>
+      <div class="step-body">
+        <div class="extras-grid">
+          <div class="extra-toggle" onclick="toggleExtra('LED-Logo', 89, this)">
+            <div class="extra-check">✓</div>
+            <div class="extra-info">
+              <div class="extra-name">LED-Logo</div>
+              <div class="extra-price">+89 €</div>
+            </div>
+          </div>
+          <div class="extra-toggle" onclick="toggleExtra('Custom Epoxid-Logo', 59, this)">
+            <div class="extra-check">✓</div>
+            <div class="extra-info">
+              <div class="extra-name">Epoxid-Logo</div>
+              <div class="extra-price">+59 €</div>
+            </div>
+          </div>
+          <div class="extra-toggle" onclick="toggleExtra('Patchbox integriert', 89, this)">
+            <div class="extra-check">✓</div>
+            <div class="extra-info">
+              <div class="extra-name">Patchbox</div>
+              <div class="extra-price">+89 €</div>
+            </div>
+          </div>
+          <div class="extra-toggle" onclick="toggleExtra('Power-Inlet', 49, this)">
+            <div class="extra-check">✓</div>
+            <div class="extra-info">
+              <div class="extra-name">Power-Inlet</div>
+              <div class="extra-price">+49 €</div>
+            </div>
+          </div>
+          <div class="extra-toggle" onclick="toggleExtra('Innenbeleuchtung', 79, this)">
+            <div class="extra-check">✓</div>
+            <div class="extra-info">
+              <div class="extra-name">Innenbeleuchtung</div>
+              <div class="extra-price">+79 €</div>
+            </div>
+          </div>
+          <div class="extra-toggle" onclick="toggleExtra('Roadcase-Upgrade', 149, this)">
+            <div class="extra-check">✓</div>
+            <div class="extra-info">
+              <div class="extra-name">Roadcase-Upgrade</div>
+              <div class="extra-price">+149 €</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /steps -->
+
+  <!-- SIDEBAR -->
+  <div class="summary-sidebar">
+    <div class="summary-card">
+      <div class="summary-title">Deine Konfiguration</div>
+      <div class="summary-line"><span class="summary-label">Modell</span><span class="summary-value" id="sum-1">—</span></div>
+      <div class="summary-line"><span class="summary-label">Zweite Ebene</span><span class="summary-value" id="sum-2">—</span></div>
+      <div class="summary-line"><span class="summary-label">Tolex</span><span class="summary-value" id="sum-3">—</span></div>
+      <div class="summary-line"><span class="summary-label">Keder</span><span class="summary-value" id="sum-4">—</span></div>
+      <div class="summary-line"><span class="summary-label">Ecken</span><span class="summary-value" id="sum-5">—</span></div>
+      <div class="summary-line"><span class="summary-label">Griff</span><span class="summary-value" id="sum-6">—</span></div>
+      <div class="summary-line"><span class="summary-label">Verschluss</span><span class="summary-value" id="sum-7">—</span></div>
+      <div class="summary-line"><span class="summary-label">Extras</span><span class="summary-value" id="sum-8">—</span></div>
+      <div class="summary-total">
+        <span class="summary-total-label">Gesamt</span>
+        <span class="summary-total-price" id="total">— €</span>
+      </div>
+      <div class="summary-note">Inkl. MwSt. · zzgl. Versand · Unverbindliche Kalkulation</div>
+      <button class="btn-anfrage" id="anfrage-btn" onclick="openModal()" disabled>
+        → Anfrage abschicken
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>Anfrage senden</h2>
+    <p>Wir melden uns innerhalb von 48h mit deinem persönlichen Angebot.</p>
+    <div class="modal-summary" id="modal-summary"></div>
+    <div class="form-group">
+      <label>Name *</label>
+      <input type="text" id="f-name" placeholder="Dein Name" required>
+    </div>
+    <div class="form-group">
+      <label>E-Mail *</label>
+      <input type="email" id="f-email" placeholder="deine@email.de" required>
+    </div>
+    <div class="form-group">
+      <label>Anmerkungen</label>
+      <textarea id="f-notes" placeholder="Amp-Hersteller, Wunschfarbe, besondere Anforderungen..."></textarea>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-submit" onclick="submitForm()">→ Jetzt anfragen</button>
+      <button class="btn-cancel" onclick="closeModal()">Abbrechen</button>
+    </div>
+    <div class="dsgvo">Mit dem Absenden stimmst du zu, dass deine Daten zur Kontaktaufnahme gespeichert werden. <a href="#">Datenschutzerklärung</a></div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2025 GTO Customs GbR · Mönchengladbach</span>
+  <a href="#">Impressum</a>
+  <a href="#">Datenschutz</a>
+  <a href="mailto:info@gtocustoms.com">info@gtocustoms.com</a>
+</footer>
+
+<script>
+  // State
+  const state = {
+    selections: { 1: null, 2: null, 3: null, 4: null, 5: null, 6: null, 7: null },
+    prices: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
+    extras: {},
+    extraPrices: {}
+  };
+
+  // Default selections for color steps
+  state.selections[3] = 'Schwarz'; state.prices[3] = 0;
+  state.selections[4] = 'Schwarz'; state.prices[4] = 0;
+  updateSummary();
+
+  function toggleStep(n) {
+    const step = document.getElementById('step-' + n);
+    const wasActive = step.classList.contains('active');
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    if (!wasActive) step.classList.add('active');
+  }
+
+  function select(stepNum, name, price, el) {
+    document.querySelectorAll('#step-' + stepNum + ' .option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    state.selections[stepNum] = name;
+    state.prices[stepNum] = price;
+    document.getElementById('step-' + stepNum).classList.add('done');
+    updateSummary();
+    // Auto-advance
+    setTimeout(() => {
+      const next = document.getElementById('step-' + (stepNum + 1));
+      if (next) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        next.classList.add('active');
+        next.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }, 300);
+  }
+
+  function selectColor(stepNum, name, price, el) {
+    document.querySelectorAll('#step-' + stepNum + ' .color-swatch').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    state.selections[stepNum] = name;
+    state.prices[stepNum] = price;
+    document.getElementById('step-' + stepNum).classList.add('done');
+    updateSummary();
+    setTimeout(() => {
+      const next = document.getElementById('step-' + (stepNum + 1));
+      if (next) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        next.classList.add('active');
+        next.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }, 300);
+  }
+
+  function toggleExtra(name, price, el) {
+    if (state.extras[name]) {
+      delete state.extras[name];
+      delete state.extraPrices[name];
+      el.classList.remove('selected');
+    } else {
+      state.extras[name] = true;
+      state.extraPrices[name] = price;
+      el.classList.add('selected');
+    }
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const labels = { 1: 'Modell', 2: 'Zweite Ebene', 3: 'Tolex', 4: 'Keder', 5: 'Ecken', 6: 'Griff', 7: 'Verschluss' };
+    let total = 0;
+    let allSet = true;
+
+    for (let i = 1; i <= 7; i++) {
+      const val = state.selections[i];
+      const price = state.prices[i] || 0;
+      const display = val ? (price > 0 ? val + ' (+' + price + ' €)' : val) : '—';
+      document.getElementById('sum-' + i).textContent = display;
+      document.getElementById('sel-' + i).textContent = val || '—';
+      if (val) total += price; else allSet = false;
+    }
+
+    const extraNames = Object.keys(state.extras);
+    const extraTotal = Object.values(state.extraPrices).reduce((a, b) => a + b, 0);
+    document.getElementById('sum-8').textContent = extraNames.length ? extraNames.join(', ') : '—';
+    document.getElementById('sel-8').textContent = extraNames.length ? extraNames.length + ' gewählt' : '—';
+    total += extraTotal;
+
+    document.getElementById('total').textContent = allSet ? total + ' €' : '— €';
+    document.getElementById('anfrage-btn').disabled = !allSet;
+  }
+
+  function openModal() {
+    const extraNames = Object.keys(state.extras);
+    const extraTotal = Object.values(state.extraPrices).reduce((a, b) => a + b, 0);
+    let total = Object.values(state.prices).reduce((a, b) => a + b, 0) + extraTotal;
+
+    let html = '';
+    const labels = ['Modell', 'Zweite Ebene', 'Tolex', 'Keder', 'Ecken', 'Griff', 'Verschluss'];
+    for (let i = 1; i <= 7; i++) {
+      html += `<div><span>${labels[i-1]}</span><span>${state.selections[i]}</span></div>`;
+    }
+    if (extraNames.length) {
+      html += `<div><span>Extras</span><span>${extraNames.join(', ')}</span></div>`;
+    }
+    html += `<div class="total-row"><span>Gesamtpreis</span><span>${total} €</span></div>`;
+    document.getElementById('modal-summary').innerHTML = html;
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+  }
+
+  function submitForm() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    if (!name || !email) { alert('Bitte Name und E-Mail ausfüllen.'); return; }
+
+    const extraNames = Object.keys(state.extras);
+    const extraTotal = Object.values(state.extraPrices).reduce((a, b) => a + b, 0);
+    let total = Object.values(state.prices).reduce((a, b) => a + b, 0) + extraTotal;
+    const notes = document.getElementById('f-notes').value;
+
+    const subject = encodeURIComponent('GTO Customs Anfrage – ' + state.selections[1]);
+    const body = encodeURIComponent(
+      'Hallo GTO Customs Team,\n\n' +
+      'ich möchte folgendes Board anfragen:\n\n' +
+      'Modell: ' + state.selections[1] + '\n' +
+      'Zweite Ebene: ' + state.selections[2] + '\n' +
+      'Tolex: ' + state.selections[3] + '\n' +
+      'Keder: ' + state.selections[4] + '\n' +
+      'Ecken: ' + state.selections[5] + '\n' +
+      'Griff: ' + state.selections[6] + '\n' +
+      'Verschluss: ' + state.selections[7] + '\n' +
+      (extraNames.length ? 'Extras: ' + extraNames.join(', ') + '\n' : '') +
+      '\nKalkulierter Preis: ' + total + ' €\n' +
+      (notes ? '\nAnmerkungen: ' + notes + '\n' : '') +
+      '\nMit freundlichen Grüßen,\n' + name
+    );
+
+    window.location.href = 'mailto:info@gtocustoms.com?subject=' + subject + '&body=' + body;
+    closeModal();
+  }
+</script>
+
+</body>
+</html>
